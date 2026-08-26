@@ -2,209 +2,210 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MedGrow | Dr. Alok Maurya - Advanced Physiotherapy & Neuro Rehab</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>MedGrow App | Dr. Alok Maurya - Advanced Physiotherapy & Neuro Rehab</title>
+    
+    <!-- Native Mobile App Capabilities -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0f766e">
+    
     <!-- Tailwind CSS for Modern Styling -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- PeerJS CDN for WebRTC Support -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.4.7/peerjs.min.js"></script>
+    
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: contain;
         }
         .gradient-text {
             background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+        /* Smooth Scroll behavior & Custom App Scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Mobile Active Nav Item Glow */
+        .mobile-nav-active {
+            color: #0d9488 !important;
+            transform: translateY(-4px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
     </style>
 </head>
-<body class="bg-[#f8fafc] text-slate-800 scroll-smooth">
+<body class="bg-[#f8fafc] text-slate-800 scroll-smooth pb-20 sm:pb-0">
 
-    <!-- Top Info Bar -->
-    <div class="bg-teal-950 text-teal-100/90 text-xs py-2 px-4 border-b border-teal-900/50 hidden sm:block">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="flex items-center space-x-6">
-                <span><i class="fa-solid fa-clock text-teal-400 mr-2"></i> Mon - Sat: 9:00 AM - 8:00 PM (Sunday Closed)</span>
-                <span><i class="fa-solid fa-location-dot text-teal-400 mr-2"></i> Clinic / Home Visit Available</span>
+    <!-- App Top Navigation Header (Desktop Friendly + Mobile App Shell Header) -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center h-20">
+            <!-- App Branding Logo -->
+            <div class="flex items-center space-x-3">
+                <div class="bg-gradient-to-tr from-teal-600 to-emerald-500 text-white p-2.5 sm:p-3 rounded-2xl shadow-md shadow-teal-200">
+                    <i class="fa-solid fa-heart-pulse text-xl"></i>
+                </div>
+                <div>
+                    <span class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Med<span class="text-teal-600">Grow</span></span>
+                    <p class="text-[8px] sm:text-[9px] text-slate-500 tracking-widest uppercase font-bold">Physiotherapy & Neuro Rehab</p>
+                </div>
             </div>
-            <div class="flex items-center space-x-4">
-                <a href="tel:8887927482" class="hover:text-white transition-colors"><i class="fa-solid fa-phone text-teal-400 mr-1.5"></i> +91 8887927482</a>
-            </div>
-        </div>
-    </div>
 
-    <!-- Header / Navbar -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Logo -->
-                <div class="flex items-center space-x-3">
-                    <div class="bg-gradient-to-tr from-teal-600 to-emerald-500 text-white p-3 rounded-2xl shadow-md shadow-teal-200">
-                        <i class="fa-solid fa-heart-pulse text-xl"></i>
-                    </div>
-                    <div>
-                        <span class="text-2xl font-extrabold text-slate-900 tracking-tight">Med<span class="text-teal-600">Grow</span></span>
-                        <p class="text-[9px] text-slate-500 tracking-widest uppercase font-bold">Physiotherapy & Neuro Rehab</p>
-                    </div>
-                </div>
-                <!-- Nav Links -->
-                <nav class="hidden lg:flex space-x-8 text-sm font-semibold text-slate-600">
-                    <a href="#home" class="hover:text-teal-600 transition-colors">Home</a>
-                    <a href="#about" class="hover:text-teal-600 transition-colors">About Dr. Alok</a>
-                    <a href="#approach" class="hover:text-teal-600 transition-colors">Our Approach</a>
-                    <a href="#services" class="hover:text-teal-600 transition-colors">Treatments</a>
-                    <a href="#modalities" class="hover:text-teal-600 transition-colors">Advanced Therapies</a>
-                    <a href="#faq" class="hover:text-teal-600 transition-colors">FAQs</a>
-                </nav>
-                <!-- Call to Action -->
-                <div class="hidden sm:flex items-center space-x-4">
-                    <a href="tel:8887927482" class="inline-flex items-center text-teal-700 font-bold text-sm bg-teal-50/80 px-4 py-2.5 rounded-full hover:bg-teal-100 transition-colors">
-                        <i class="fa-solid fa-phone mr-2"></i> 8887927482
-                    </a>
-                    <a href="#contact" class="bg-teal-600 text-white px-5 py-2.5 rounded-full font-bold text-sm hover:bg-teal-700 shadow-lg shadow-teal-100 transition-all transform hover:-translate-y-0.5">
-                        Book Appointment
-                    </a>
-                </div>
-                <!-- Mobile Menu Button -->
-                <div class="lg:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-teal-600 focus:outline-none p-2 rounded-lg bg-slate-50">
-                        <i class="fa-solid fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-        <!-- Mobile Dropdown Navigation -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-100 py-4 px-6 space-y-3">
-            <a href="#home" class="block text-slate-600 hover:text-teal-600 font-semibold py-1">Home</a>
-            <a href="#about" class="block text-slate-600 hover:text-teal-600 font-semibold py-1">About Dr. Alok</a>
-            <a href="#approach" class="block text-slate-600 hover:text-teal-600 font-semibold py-1">Our Approach</a>
-            <a href="#services" class="block text-slate-600 hover:text-teal-600 font-semibold py-1">Treatments</a>
-            <a href="#modalities" class="block text-slate-600 hover:text-teal-600 font-semibold py-1">Advanced Therapies</a>
-            <a href="#faq" class="block text-slate-600 hover:text-teal-600 font-semibold py-1">FAQs</a>
-            <div class="pt-4 border-t border-slate-100 flex flex-col space-y-3">
-                <a href="tel:8887927482" class="inline-flex items-center justify-center text-teal-700 font-bold text-sm bg-teal-50 py-3 rounded-full">
-                    <i class="fa-solid fa-phone mr-2"></i> Call: 8887927482
+            <!-- Desktop App Navigation Links (Hidden on Mobile) -->
+            <nav class="hidden lg:flex space-x-8 text-sm font-semibold text-slate-600">
+                <a href="#home" class="hover:text-teal-600 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="#about" class="hover:text-teal-600 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-user-doctor"></i> About Dr. Alok</a>
+                <a href="#approach" class="hover:text-teal-600 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-route"></i> Approach</a>
+                <a href="#services" class="hover:text-teal-600 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-briefcase-medical"></i> Treatments</a>
+                <a href="#modalities" class="hover:text-teal-600 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-bolt-lightning"></i> Advanced Modalities</a>
+                <a href="#consultation" class="text-teal-600 hover:text-teal-700 font-bold transition-colors flex items-center gap-1.5"><i class="fa-solid fa-video animate-pulse"></i> E-Consultation</a>
+                <a href="#faq" class="hover:text-teal-600 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-circle-question"></i> FAQs</a>
+            </nav>
+
+            <!-- Call/WhatsApp Quick Action Button -->
+            <div class="flex items-center space-x-3">
+                <a href="tel:8887927482" class="inline-flex items-center text-teal-700 font-bold text-xs sm:text-sm bg-teal-50 hover:bg-teal-100 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full transition-colors">
+                    <i class="fa-solid fa-phone mr-1.5"></i> Call Now
                 </a>
-                <a href="#contact" class="inline-flex items-center justify-center bg-teal-600 text-white py-3 rounded-full font-bold text-sm">
-                    Book Appointment
+                <a href="#contact" class="hidden sm:inline-flex bg-teal-600 text-white px-5 py-2.5 rounded-full font-bold text-sm hover:bg-teal-700 shadow-lg shadow-teal-100 transition-all">
+                    Book Slot
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="relative py-16 lg:py-28 overflow-hidden bg-gradient-to-br from-teal-50/60 via-white to-slate-100/60">
+    <!-- App Hero Banner Section -->
+    <section id="home" class="relative py-12 lg:py-24 overflow-hidden bg-gradient-to-br from-teal-50/60 via-white to-slate-100/60">
         <!-- Abstract background elements -->
         <div class="absolute -top-10 -right-10 w-96 h-96 bg-teal-200/20 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute bottom-10 left-10 w-80 h-80 bg-emerald-200/20 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <!-- Left Content -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                
+                <!-- Left Content Area -->
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold bg-teal-100 text-teal-800 shadow-sm shadow-teal-100/50">
+                    <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold bg-teal-100 text-teal-800 shadow-sm">
                         <span class="w-2 h-2 bg-teal-600 rounded-full mr-2 animate-ping"></span> Advanced Neurological & Spine Care
                     </span>
                     <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight">
                         Restore Your Movement, <span class="text-teal-600">Reclaim Your Life</span>
                     </h1>
-                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    <p class="text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
                         Get personalized physiotherapy rehabilitation curated by clinical experts. We specialize in stroke recovery, paralysis, chronic back/neck pain, and advanced sports injury management.
                     </p>
 
-                    <!-- Trust Stats Grid -->
-                    <div class="grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 py-2">
-                        <div class="bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm text-center">
-                            <p class="text-2xl font-bold text-teal-600">10+</p>
-                            <p class="text-[11px] text-slate-500 font-medium">Years Experience</p>
+                    <!-- Trust Stats Dashboard Grid -->
+                    <div class="grid grid-cols-3 gap-3 max-w-md sm:max-w-lg mx-auto lg:mx-0 py-2">
+                        <div class="bg-white p-3 rounded-2xl border border-slate-100 shadow-sm text-center">
+                            <p class="text-xl sm:text-2xl font-bold text-teal-600">10+</p>
+                            <p class="text-[10px] sm:text-[11px] text-slate-500 font-medium">Years Exp</p>
                         </div>
-                        <div class="bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm text-center">
-                            <p class="text-2xl font-bold text-teal-600">1500+</p>
-                            <p class="text-[11px] text-slate-500 font-medium">Patients Recovered</p>
+                        <div class="bg-white p-3 rounded-2xl border border-slate-100 shadow-sm text-center">
+                            <p class="text-xl sm:text-2xl font-bold text-teal-600">1500+</p>
+                            <p class="text-[10px] sm:text-[11px] text-slate-500 font-medium">Recovered</p>
                         </div>
-                        <div class="bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm text-center">
-                            <p class="text-2xl font-bold text-teal-600">98%</p>
-                            <p class="text-[11px] text-slate-500 font-medium">Success Rate</p>
+                        <div class="bg-white p-3 rounded-2xl border border-slate-100 shadow-sm text-center">
+                            <p class="text-xl sm:text-2xl font-bold text-teal-600">98%</p>
+                            <p class="text-[10px] sm:text-[11px] text-slate-500 font-medium">Success Rate</p>
                         </div>
                     </div>
 
-                    <!-- CTA Buttons -->
-                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-2">
-                        <a href="tel:8887927482" class="inline-flex justify-center items-center px-8 py-4 bg-teal-600 text-white font-bold rounded-full hover:bg-teal-700 shadow-xl shadow-teal-100/60 transition-all transform hover:-translate-y-0.5">
-                            <i class="fa-solid fa-calendar-check mr-2"></i> Book Appointment
+                    <!-- Direct Quick App Triggers -->
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#consultation" class="inline-flex justify-center items-center px-6 py-3.5 bg-teal-600 text-white font-bold rounded-2xl hover:bg-teal-700 shadow-xl shadow-teal-100 transition-all">
+                            <i class="fa-solid fa-video mr-2"></i> Open Video Consult App
                         </a>
-                        <a href="#services" class="inline-flex justify-center items-center px-8 py-4 bg-white text-slate-700 font-bold rounded-full border border-slate-200 hover:bg-slate-50 transition-all">
-                            View All Treatments
+                        <a href="#services" class="inline-flex justify-center items-center px-6 py-3.5 bg-white text-slate-700 font-bold rounded-2xl border border-slate-200 hover:bg-slate-50 transition-all">
+                            Explore Treatments
                         </a>
                     </div>
                 </div>
 
-                <!-- Right Visual Panel -->
+                <!-- Right Visual Panel (Interactive Doctor Profile Badge Card) -->
                 <div class="lg:col-span-5 flex justify-center">
-                    <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-100 max-w-md w-full space-y-6 relative">
-                        <div class="absolute -top-4 -left-4 bg-emerald-500 text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow-md">
-                            Dr. Alok Maurya (PT)
+                    <div class="bg-white p-6 sm:p-8 rounded-[2rem] shadow-xl border border-slate-100 max-w-md w-full space-y-6 relative">
+                        <div class="absolute -top-3 -left-3 bg-emerald-500 text-white px-3 py-1.5 rounded-xl text-[10px] sm:text-xs font-bold shadow-md uppercase">
+                            Lead Specialist
                         </div>
                         
                         <div class="space-y-4">
                             <div class="flex items-center space-x-3.5 pb-4 border-b border-slate-100">
-                                <div class="bg-teal-50 text-teal-600 p-3 rounded-2xl">
-                                    <i class="fa-solid fa-user-user-doctor text-2xl"></i>
+                                <div class="bg-teal-50 text-teal-600 p-3.5 rounded-2xl">
+                                    <i class="fa-solid fa-user-doctor text-2xl"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-extrabold text-slate-900">Dr. Alok Maurya</h4>
+                                    <h4 class="font-extrabold text-slate-900 text-base sm:text-lg">Dr. Alok Maurya</h4>
                                     <p class="text-xs text-slate-500 font-semibold">MIAP, M.P.T (Neuro), B.P.T</p>
                                 </div>
                             </div>
                             
-                            <h5 class="text-sm font-bold text-slate-900 uppercase tracking-wider">High Quality Care Focus</h5>
+                            <h5 class="text-[11px] font-extrabold text-slate-900 uppercase tracking-wider">Clinical Focus Areas</h5>
                             
-                            <!-- Benefits bullets -->
+                            <!-- Key benefits bullet triggers -->
                             <div class="space-y-3.5">
                                 <div class="flex items-start">
-                                    <div class="bg-emerald-50 text-emerald-600 p-1.5 rounded-lg mr-3 mt-0.5"><i class="fa-solid fa-circle-check"></i></div>
+                                    <div class="bg-emerald-50 text-emerald-600 p-1.5 rounded-lg mr-3 mt-0.5"><i class="fa-solid fa-circle-check text-xs"></i></div>
                                     <div>
-                                        <p class="font-bold text-sm text-slate-800">Customized Rehabilitation Plan</p>
-                                        <p class="text-xs text-slate-500">Every patient gets a treatment tailored to their body's capacity.</p>
+                                        <p class="font-bold text-xs sm:text-sm text-slate-800">Customized Rehabilitation Plan</p>
+                                        <p class="text-[11px] text-slate-500">Every patient gets a treatment tailored to their body's capacity.</p>
                                     </div>
                                 </div>
                                 <div class="flex items-start">
-                                    <div class="bg-emerald-50 text-emerald-600 p-1.5 rounded-lg mr-3 mt-0.5"><i class="fa-solid fa-circle-check"></i></div>
+                                    <div class="bg-emerald-50 text-emerald-600 p-1.5 rounded-lg mr-3 mt-0.5"><i class="fa-solid fa-circle-check text-xs"></i></div>
                                     <div>
-                                        <p class="font-bold text-sm text-slate-800">Advanced Neuro Modalities</p>
-                                        <p class="text-xs text-slate-500">Integrating modern equipment with classic manual techniques.</p>
+                                        <p class="font-bold text-xs sm:text-sm text-slate-800">Advanced Neuro Modalities</p>
+                                        <p class="text-[11px] text-slate-500">Integrating modern equipment with classic manual techniques.</p>
                                     </div>
                                 </div>
                                 <div class="flex items-start">
-                                    <div class="bg-emerald-50 text-emerald-600 p-1.5 rounded-lg mr-3 mt-0.5"><i class="fa-solid fa-circle-check"></i></div>
+                                    <div class="bg-emerald-50 text-emerald-600 p-1.5 rounded-lg mr-3 mt-0.5"><i class="fa-solid fa-circle-check text-xs"></i></div>
                                     <div>
-                                        <p class="font-bold text-sm text-slate-800">Active Guidance & Follow-ups</p>
-                                        <p class="text-xs text-slate-500">Ensuring steady home program exercises to prevent relapse.</p>
+                                        <p class="font-bold text-xs sm:text-sm text-slate-800">Active Guidance & Follow-ups</p>
+                                        <p class="text-[11px] text-slate-500">Ensuring steady home program exercises to prevent relapse.</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
 
-    <!-- Doctor Details Section -->
-    <section id="about" class="py-20 bg-white">
+    <!-- Doctor Details & Qualifications Section -->
+    <section id="about" class="py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Qualification text area -->
                 <div class="space-y-6">
                     <span class="text-teal-600 font-extrabold text-xs uppercase tracking-wider block">Lead Therapist Profile</span>
                     <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
                         Meet Your Therapist: <span class="text-teal-600">Dr. Alok Maurya (PT)</span>
                     </h2>
-                    <p class="text-lg font-semibold text-teal-700/90">MIAP, M.P.T (Neuro), B.P.T — Neuro & Spine Rehabilitation Specialist</p>
+                    <p class="text-base sm:text-lg font-semibold text-teal-700/90">MIAP, M.P.T (Neuro), B.P.T — Neuro & Spine Rehabilitation Specialist</p>
                     
-                    <div class="text-slate-600 space-y-4 text-base leading-relaxed">
+                    <div class="text-slate-600 space-y-4 text-sm sm:text-base leading-relaxed">
                         <p>
                             Dr. Alok Maurya ek registered, highly qualified aur dedicated Physiotherapist hain jo patients ko complex neurological, orthopedic, aur movement related conditions se recover hone me help karte hain. unhone apni master's level specialization <strong>M.P.T (Neurology)</strong> me complete ki hai.
                         </p>
@@ -220,199 +221,200 @@
                         <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex items-start space-x-3">
                             <i class="fa-solid fa-graduation-cap text-2xl text-teal-600 mt-1"></i>
                             <div>
-                                <h4 class="font-bold text-slate-900 text-sm">Post Graduate (M.P.T Neuro)</h4>
-                                <p class="text-xs text-slate-500">Deep expertise in brain and nervous system rehabilitation.</p>
+                                <h4 class="font-bold text-slate-900 text-xs sm:text-sm">Post Graduate (M.P.T Neuro)</h4>
+                                <p class="text-[11px] text-slate-500">Deep expertise in brain and nervous system rehabilitation.</p>
                             </div>
                         </div>
                         <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex items-start space-x-3">
                             <i class="fa-solid fa-id-card-clip text-2xl text-teal-600 mt-1"></i>
                             <div>
-                                <h4 class="font-bold text-slate-900 text-sm">Active MIAP Member</h4>
-                                <p class="text-xs text-slate-500">Member of the Indian Association of Physiotherapists.</p>
+                                <h4 class="font-bold text-slate-900 text-xs sm:text-sm">Active MIAP Member</h4>
+                                <p class="text-[11px] text-slate-500">Member of the Indian Association of Physiotherapists.</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
+                <!-- Deep Clinical focus area card visual -->
                 <div class="space-y-6 lg:pl-6">
-                    <div class="bg-gradient-to-br from-teal-900 to-slate-950 p-8 rounded-3xl text-white space-y-6 relative overflow-hidden shadow-xl">
+                    <div class="bg-gradient-to-br from-teal-900 to-slate-950 p-6 sm:p-8 rounded-[2rem] text-white space-y-6 relative overflow-hidden shadow-xl">
                         <div class="absolute top-0 right-0 w-32 h-32 bg-teal-600/10 rounded-full blur-2xl"></div>
-                        <h3 class="text-2xl font-bold text-teal-400">Clinical Focus Areas</h3>
+                        <h3 class="text-xl sm:text-2xl font-bold text-teal-400">Clinical Focus Areas</h3>
                         
                         <div class="space-y-4">
                             <div class="border-b border-white/10 pb-3">
-                                <h4 class="font-bold text-sm text-emerald-400">Stroke & Paralysis Rehabilitation</h4>
-                                <p class="text-xs text-slate-300 mt-1">Regaining voluntary control, balance, and fine motor coordination after neurological shock.</p>
+                                <h4 class="font-bold text-xs sm:text-sm text-emerald-400">Stroke & Paralysis Rehabilitation</h4>
+                                <p class="text-[11px] text-slate-300 mt-1">Regaining voluntary control, balance, and fine motor coordination after neurological shock.</p>
                             </div>
                             <div class="border-b border-white/10 pb-3">
-                                <h4 class="font-bold text-sm text-emerald-400">Non-Surgical Spine Decompression</h4>
-                                <p class="text-xs text-slate-300 mt-1">Tackling Slip Disc, Sciatica, and severe Cervical & Lumbar spondylosis without surgeries.</p>
+                                <h4 class="font-bold text-xs sm:text-sm text-emerald-400">Non-Surgical Spine Decompression</h4>
+                                <p class="text-[11px] text-slate-300 mt-1">Tackling Slip Disc, Sciatica, and severe Cervical & Lumbar spondylosis without surgeries.</p>
                             </div>
                             <div class="border-b border-white/10 pb-3">
-                                <h4 class="font-bold text-sm text-emerald-400">Geriatric Mobility & Strength Training</h4>
-                                <p class="text-xs text-slate-300 mt-1">Tailored balance programs to prevent falls in elderly patients with joint degeneration.</p>
+                                <h4 class="font-bold text-xs sm:text-sm text-emerald-400">Geriatric Mobility & Strength Training</h4>
+                                <p class="text-[11px] text-slate-300 mt-1">Tailored balance programs to prevent falls in elderly patients with joint degeneration.</p>
                             </div>
                             <div>
-                                <h4 class="font-bold text-sm text-emerald-400">Sports Biomechanics Corrective Work</h4>
-                                <p class="text-xs text-slate-300 mt-1">Resolving ligament tears (ACL/MCL), ankle sprains, and frozen shoulders for quick active return.</p>
+                                <h4 class="font-bold text-xs sm:text-sm text-emerald-400">Sports Biomechanics Corrective Work</h4>
+                                <p class="text-[11px] text-slate-300 mt-1">Resolving ligament tears (ACL/MCL), ankle sprains, and frozen shoulders for quick active return.</p>
                             </div>
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
 
-    <!-- Our Clinical Journey / How We Work Section -->
-    <section id="approach" class="py-20 bg-slate-50 border-y border-slate-100">
+    <!-- Patient Journey Evaluation Process Step Section -->
+    <section id="approach" class="py-16 bg-slate-50 border-y border-slate-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-                <span class="text-teal-600 font-extrabold text-xs uppercase tracking-wider">Patient Treatment Path</span>
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+                <span class="text-teal-600 font-extrabold text-xs uppercase tracking-wider block">Patient Treatment Path</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">How We Help You Heal</h2>
-                <p class="text-slate-600 text-sm sm:text-base">Ek patient ke clinical evaluation se lekar unke complete functional movement recovery tak ka poora journey:</p>
+                <p class="text-slate-600 text-xs sm:text-sm">Ek patient ke clinical evaluation se lekar unke complete functional movement recovery tak ka poora journey:</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- Step 1 -->
                 <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm relative">
-                    <div class="absolute -top-4 left-6 bg-teal-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-extrabold text-sm shadow-md">1</div>
-                    <div class="text-teal-600 mb-4 mt-2 text-3xl"><i class="fa-solid fa-stethoscope"></i></div>
-                    <h3 class="font-bold text-slate-900 text-lg mb-2">Detailed Evaluation</h3>
+                    <div class="absolute -top-3 left-6 bg-teal-600 text-white w-7 h-7 rounded-full flex items-center justify-center font-extrabold text-xs shadow-md">1</div>
+                    <div class="text-teal-600 mb-4 mt-1 text-2xl"><i class="fa-solid fa-stethoscope"></i></div>
+                    <h3 class="font-bold text-slate-900 text-base mb-1.5">Detailed Evaluation</h3>
                     <p class="text-xs text-slate-500 leading-relaxed">Hum patient ki medical history, range of motion, muscle strength, aur reflex activities ko physically check aur evaluate karte hain.</p>
                 </div>
                 <!-- Step 2 -->
                 <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm relative">
-                    <div class="absolute -top-4 left-6 bg-teal-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-extrabold text-sm shadow-md">2</div>
-                    <div class="text-teal-600 mb-4 mt-2 text-3xl"><i class="fa-solid fa-file-invoice"></i></div>
-                    <h3 class="font-bold text-slate-900 text-lg mb-2">Customized Treatment Plan</h3>
+                    <div class="absolute -top-3 left-6 bg-teal-600 text-white w-7 h-7 rounded-full flex items-center justify-center font-extrabold text-xs shadow-md">2</div>
+                    <div class="text-teal-600 mb-4 mt-1 text-2xl"><i class="fa-solid fa-file-invoice"></i></div>
+                    <h3 class="font-bold text-slate-900 text-base mb-1.5">Customized Plan</h3>
                     <p class="text-xs text-slate-500 leading-relaxed">Patient ki physical limitations aur goals ke aadhar par ek progress-based physiotherapy chart aur program set kiya jata hai.</p>
                 </div>
                 <!-- Step 3 -->
                 <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm relative">
-                    <div class="absolute -top-4 left-6 bg-teal-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-extrabold text-sm shadow-md">3</div>
-                    <div class="text-teal-600 mb-4 mt-2 text-3xl"><i class="fa-solid fa-dumbbell"></i></div>
-                    <h3 class="font-bold text-slate-900 text-lg mb-2">Active Session & Modalities</h3>
+                    <div class="absolute -top-3 left-6 bg-teal-600 text-white w-7 h-7 rounded-full flex items-center justify-center font-extrabold text-xs shadow-md">3</div>
+                    <div class="text-teal-600 mb-4 mt-1 text-2xl"><i class="fa-solid fa-dumbbell"></i></div>
+                    <h3 class="font-bold text-slate-900 text-base mb-1.5">Active Session</h3>
                     <p class="text-xs text-slate-500 leading-relaxed">Sessions me advanced modalities (US, TENS, IFT) ke sath Manual therapy exercises carefully conduct ki jaati hain.</p>
                 </div>
                 <!-- Step 4 -->
                 <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm relative">
-                    <div class="absolute -top-4 left-6 bg-teal-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-extrabold text-sm shadow-md">4</div>
-                    <div class="text-teal-600 mb-4 mt-2 text-3xl"><i class="fa-solid fa-house-medical-circle-check"></i></div>
-                    <h3 class="font-bold text-slate-900 text-lg mb-2">Home Exercise Program</h3>
+                    <div class="absolute -top-3 left-6 bg-teal-600 text-white w-7 h-7 rounded-full flex items-center justify-center font-extrabold text-xs shadow-md">4</div>
+                    <div class="text-teal-600 mb-4 mt-1 text-2xl"><i class="fa-solid fa-house-medical-circle-check"></i></div>
+                    <h3 class="font-bold text-slate-900 text-base mb-1.5">Home Exercise</h3>
                     <p class="text-xs text-slate-500 leading-relaxed">Recovery permanent rahe iske liye clear posture training aur safety techniques ke saath dynamic home program plan samjhaya jata hai.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Detailed Services Section -->
-    <section id="services" class="py-20 bg-white">
+    <!-- Services Grid List Section -->
+    <section id="services" class="py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-                <span class="text-teal-600 font-extrabold text-xs uppercase tracking-wider">Comprehensive Solutions</span>
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+                <span class="text-teal-600 font-extrabold text-xs uppercase tracking-wider block">Comprehensive Solutions</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Treatment & Conditions We Serve</h2>
-                <p class="text-slate-600">Hum advanced methodologies aur high clinical standard ke saath following treatments deliver karte hain:</p>
+                <p class="text-slate-600 text-xs sm:text-sm">Hum advanced methodologies aur high clinical standard ke saath following treatments deliver karte hain:</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                 <!-- Service 1: Neuro Rehab / Paralysis -->
-                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:border-teal-200 hover:bg-white hover:shadow-xl hover:shadow-teal-100/30 transition-all duration-300 flex flex-col justify-between">
+                <div class="bg-slate-50 p-6 sm:p-8 rounded-[1.8rem] border border-slate-100 hover:border-teal-200 hover:bg-white hover:shadow-xl hover:shadow-teal-100/30 transition-all duration-300 flex flex-col justify-between">
                     <div>
-                        <div class="w-14 h-14 bg-teal-50 text-teal-600 flex items-center justify-center rounded-2xl mb-6 text-2xl font-bold">
+                        <div class="w-12 h-12 bg-teal-50 text-teal-600 flex items-center justify-center rounded-2xl mb-6 text-xl font-bold">
                             <i class="fa-solid fa-brain"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-3">Paralysis & Stroke Recovery</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">Paralysis & Stroke Recovery</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
                             Post-stroke / Brain Injury ke baad brain plasticity aur functional movement rebuild karne me physiotherapy bohot bada role play karti hai. Hum task-oriented training aur manual techniques se motor functions accelerate karte hain.
                         </p>
                     </div>
-                    <ul class="text-xs text-slate-500 space-y-1.5 pt-4 border-t border-slate-100">
+                    <ul class="text-[11px] sm:text-xs text-slate-500 space-y-1.5 pt-4 border-t border-slate-100">
                         <li><i class="fa-solid fa-circle-check text-teal-600 mr-2"></i> Motor Re-education</li>
                         <li><i class="fa-solid fa-circle-check text-teal-600 mr-2"></i> Balance & Gait Training</li>
                     </ul>
                 </div>
 
                 <!-- Service 2: Bell's Palsy -->
-                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:border-teal-200 hover:bg-white hover:shadow-xl hover:shadow-teal-100/30 transition-all duration-300 flex flex-col justify-between">
+                <div class="bg-slate-50 p-6 sm:p-8 rounded-[1.8rem] border border-slate-100 hover:border-teal-200 hover:bg-white hover:shadow-xl hover:shadow-teal-100/30 transition-all duration-300 flex flex-col justify-between">
                     <div>
-                        <div class="w-14 h-14 bg-indigo-50 text-indigo-600 flex items-center justify-center rounded-2xl mb-6 text-2xl font-bold">
+                        <div class="w-12 h-12 bg-indigo-50 text-indigo-600 flex items-center justify-center rounded-2xl mb-6 text-xl font-bold">
                             <i class="fa-solid fa-face-smile"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-3">Bell's Palsy (Face Paralysis)</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">Bell's Palsy (Face Paralysis)</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
                             Facial nerve weakness aur asymmetry ko restore karne ke liye specific neuro-muscular facilitation exercises aur safe electrical stimulation ka use kiya jata hai taaki facial expressions normal ho sakein.
                         </p>
                     </div>
-                    <ul class="text-xs text-slate-500 space-y-1.5 pt-4 border-t border-slate-100">
+                    <ul class="text-[11px] sm:text-xs text-slate-500 space-y-1.5 pt-4 border-t border-slate-100">
                         <li><i class="fa-solid fa-circle-check text-teal-600 mr-2"></i> Facial Muscle Stimulation</li>
                         <li><i class="fa-solid fa-circle-check text-teal-600 mr-2"></i> Synkinesis Prevention Exercises</li>
                     </ul>
                 </div>
 
                 <!-- Service 3: Cervical & Lumbar Spondylosis -->
-                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:border-teal-200 hover:bg-white hover:shadow-xl hover:shadow-teal-100/30 transition-all duration-300 flex flex-col justify-between">
+                <div class="bg-slate-50 p-6 sm:p-8 rounded-[1.8rem] border border-slate-100 hover:border-teal-200 hover:bg-white hover:shadow-xl hover:shadow-teal-100/30 transition-all duration-300 flex flex-col justify-between">
                     <div>
-                        <div class="w-14 h-14 bg-rose-50 text-rose-600 flex items-center justify-center rounded-2xl mb-6 text-2xl font-bold">
-                            <i class="fa-solid fa-spine"></i>
+                        <div class="w-12 h-12 bg-rose-50 text-rose-600 flex items-center justify-center rounded-2xl mb-6 text-xl font-bold">
                             <i class="fa-solid fa-bone"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-3">Cervical & Lumbar Spondylosis</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">Cervical & Lumbar Spondylosis</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
                             Gardan aur kamar me wear-and-tear ke kaaran pain aur stiffness rehti hai. Spine mobilization, decompression stretching exercises, aur strong core conditioning se nerve pressure kam kiya jata hai.
                         </p>
                     </div>
-                    <ul class="text-xs text-slate-500 space-y-1.5 pt-4 border-t border-slate-100">
+                    <ul class="text-[11px] sm:text-xs text-slate-500 space-y-1.5 pt-4 border-t border-slate-100">
                         <li><i class="fa-solid fa-circle-check text-teal-600 mr-2"></i> Joint Mobilization</li>
                         <li><i class="fa-solid fa-circle-check text-teal-600 mr-2"></i> Ergonomic Posture Guidance</li>
                     </ul>
                 </div>
 
                 <!-- Service 4: Slip Disc & Sciatica -->
-                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:border-teal-200 hover:bg-white hover:shadow-xl hover:shadow-teal-100/30 transition-all duration-300 flex flex-col justify-between">
+                <div class="bg-slate-50 p-6 sm:p-8 rounded-[1.8rem] border border-slate-100 hover:border-teal-200 hover:bg-white hover:shadow-xl hover:shadow-teal-100/30 transition-all duration-300 flex flex-col justify-between">
                     <div>
-                        <div class="w-14 h-14 bg-amber-50 text-amber-600 flex items-center justify-center rounded-2xl mb-6 text-2xl font-bold">
+                        <div class="w-12 h-12 bg-amber-50 text-amber-600 flex items-center justify-center rounded-2xl mb-6 text-xl font-bold">
                             <i class="fa-solid fa-person-falling-burst"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-3">Slip Disc & Sciatica Pain</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">Slip Disc & Sciatica Pain</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
                             Disc herniation se hone wali severe spinal compression aur legs me jane wale shooting sciatica pain ke liye customized directional spine correction treatment programs designed hain.
                         </p>
                     </div>
-                    <ul class="text-xs text-slate-500 space-y-1.5 pt-4 border-t border-slate-100">
+                    <ul class="text-[11px] sm:text-xs text-slate-500 space-y-1.5 pt-4 border-t border-slate-100">
                         <li><i class="fa-solid fa-circle-check text-teal-600 mr-2"></i> Decompression Stretch</li>
                         <li><i class="fa-solid fa-circle-check text-teal-600 mr-2"></i> Core Stabilization</li>
                     </ul>
                 </div>
 
                 <!-- Service 5: Frozen Shoulder -->
-                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:border-teal-200 hover:bg-white hover:shadow-xl hover:shadow-teal-100/30 transition-all duration-300 flex flex-col justify-between">
+                <div class="bg-slate-50 p-6 sm:p-8 rounded-[1.8rem] border border-slate-100 hover:border-teal-200 hover:bg-white hover:shadow-xl hover:shadow-teal-100/30 transition-all duration-300 flex flex-col justify-between">
                     <div>
-                        <div class="w-14 h-14 bg-blue-50 text-blue-600 flex items-center justify-center rounded-2xl mb-6 text-2xl font-bold">
+                        <div class="w-12 h-12 bg-blue-50 text-blue-600 flex items-center justify-center rounded-2xl mb-6 text-xl font-bold">
                             <i class="fa-solid fa-arrows-to-circle"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-3">Frozen Shoulder Recovery</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">Frozen Shoulder Recovery</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
                             Kandhe ke joint capsule stiffness ko door karne ke liye capsule stretching, mobilization protocols, aur targeted pain relief physical agents se structural range of motion optimize ki jaati hai.
                         </p>
                     </div>
-                    <ul class="text-xs text-slate-500 space-y-1.5 pt-4 border-t border-slate-100">
+                    <ul class="text-[11px] sm:text-xs text-slate-500 space-y-1.5 pt-4 border-t border-slate-100">
                         <li><i class="fa-solid fa-circle-check text-teal-600 mr-2"></i> Joint Gliding Techniques</li>
                         <li><i class="fa-solid fa-circle-check text-teal-600 mr-2"></i> Shoulder Strengthening</li>
                     </ul>
                 </div>
 
                 <!-- Service 6: Pediatric Therapy (CP/Autism) -->
-                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:border-teal-200 hover:bg-white hover:shadow-xl hover:shadow-teal-100/30 transition-all duration-300 flex flex-col justify-between">
+                <div class="bg-slate-50 p-6 sm:p-8 rounded-[1.8rem] border border-slate-100 hover:border-teal-200 hover:bg-white hover:shadow-xl hover:shadow-teal-100/30 transition-all duration-300 flex flex-col justify-between">
                     <div>
-                        <div class="w-14 h-14 bg-emerald-50 text-emerald-600 flex items-center justify-center rounded-2xl mb-6 text-2xl font-bold">
+                        <div class="w-12 h-12 bg-emerald-50 text-emerald-600 flex items-center justify-center rounded-2xl mb-6 text-xl font-bold">
                             <i class="fa-solid fa-puzzle-piece"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-3">Cerebral Palsy & Autism</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">Cerebral Palsy & Autism</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
                             Bachhon me developmental milestones, balance, coordination, aur motor functions ko enhance karne ke liye specific play-based, friendly environment pediatric physiotherapy support ki jati hai.
                         </p>
                     </div>
-                    <ul class="text-xs text-slate-500 space-y-1.5 pt-4 border-t border-slate-100">
+                    <ul class="text-[11px] sm:text-xs text-slate-500 space-y-1.5 pt-4 border-t border-slate-100">
                         <li><i class="fa-solid fa-circle-check text-teal-600 mr-2"></i> Developmental Coordination</li>
                         <li><i class="fa-solid fa-circle-check text-teal-600 mr-2"></i> Proprioceptive Training</li>
                     </ul>
@@ -421,8 +423,8 @@
         </div>
     </section>
 
-    <!-- Advanced Modalities and Techniques (Value Addition) -->
-    <section id="modalities" class="py-20 bg-slate-950 text-white overflow-hidden relative">
+    <!-- Electrotherapy & Modalities Details -->
+    <section id="modalities" class="py-16 bg-slate-950 text-white overflow-hidden relative">
         <div class="absolute -right-20 top-1/2 -translate-y-1/2 w-96 h-96 bg-teal-600/10 rounded-full blur-3xl pointer-events-none"></div>
         
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -430,7 +432,7 @@
                 <div class="lg:col-span-5 space-y-6">
                     <span class="text-teal-400 font-extrabold text-xs uppercase tracking-wider block">Modern Clinical Equipment</span>
                     <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">Advanced Rehabilitation Techniques</h2>
-                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
                         Hum advanced therapeutic physical modalities aur evidence-based techniques ka upyog karte hain taaki body ke internal healing mechanisms tez ho sakein aur tissue fast repair ho:
                     </p>
                     
@@ -452,29 +454,29 @@
                     </div>
                 </div>
 
-                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                     <!-- Tech 1 -->
-                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10 hover:border-teal-500/50 transition-colors">
-                        <div class="text-teal-400 text-2xl mb-3"><i class="fa-solid fa-bolt-lightning"></i></div>
-                        <h4 class="font-bold text-white mb-1.5">Electrotherapy (IFT / TENS)</h4>
+                    <div class="bg-white/5 p-5 sm:p-6 rounded-2xl border border-white/10 hover:border-teal-500/50 transition-colors">
+                        <div class="text-teal-400 text-xl sm:text-2xl mb-3"><i class="fa-solid fa-bolt-lightning"></i></div>
+                        <h4 class="font-bold text-white mb-1.5 text-sm sm:text-base">Electrotherapy (IFT / TENS)</h4>
                         <p class="text-xs text-slate-400 leading-relaxed">Nerve impulses generate karke deep cellular tissues me inflammation aur dard ko control karne ki fast methodology.</p>
                     </div>
                     <!-- Tech 2 -->
-                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10 hover:border-teal-500/50 transition-colors">
-                        <div class="text-teal-400 text-2xl mb-3"><i class="fa-solid fa-wave-square"></i></div>
-                        <h4 class="font-bold text-white mb-1.5">Therapeutic Ultrasound</h4>
+                    <div class="bg-white/5 p-5 sm:p-6 rounded-2xl border border-white/10 hover:border-teal-500/50 transition-colors">
+                        <div class="text-teal-400 text-xl sm:text-2xl mb-3"><i class="fa-solid fa-wave-square"></i></div>
+                        <h4 class="font-bold text-white mb-1.5 text-sm sm:text-base">Therapeutic Ultrasound</h4>
                         <p class="text-xs text-slate-400 leading-relaxed">High-frequency sound waves musculoskeletal structures ke deep tissues me metabolic healing and blood flow improve karti hain.</p>
                     </div>
                     <!-- Tech 3 -->
-                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10 hover:border-teal-500/50 transition-colors">
-                        <div class="text-teal-400 text-2xl mb-3"><i class="fa-solid fa-hands-holding"></i></div>
-                        <h4 class="font-bold text-white mb-1.5">Manual Therapy & Mobilization</h4>
+                    <div class="bg-white/5 p-5 sm:p-6 rounded-2xl border border-white/10 hover:border-teal-500/50 transition-colors">
+                        <div class="text-teal-400 text-xl sm:text-2xl mb-3"><i class="fa-solid fa-hands-holding"></i></div>
+                        <h4 class="font-bold text-white mb-1.5 text-sm sm:text-base">Manual Therapy & Mobilization</h4>
                         <p class="text-xs text-slate-400 leading-relaxed">Specialized hands-on movements joints/spine range increase karne aur chronic locked rigidity ko block se nikaalne ke liye.</p>
                     </div>
                     <!-- Tech 4 -->
-                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10 hover:border-teal-500/50 transition-colors">
-                        <div class="text-teal-400 text-2xl mb-3"><i class="fa-solid fa-band-aid"></i></div>
-                        <h4 class="font-bold text-white mb-1.5">Kinesiology & Athletic Taping</h4>
+                    <div class="bg-white/5 p-5 sm:p-6 rounded-2xl border border-white/10 hover:border-teal-500/50 transition-colors">
+                        <div class="text-teal-400 text-xl sm:text-2xl mb-3"><i class="fa-solid fa-band-aid"></i></div>
+                        <h4 class="font-bold text-white mb-1.5 text-sm sm:text-base">Kinesiology & Taping</h4>
                         <p class="text-xs text-slate-400 leading-relaxed">Joint alignment align karke external structural protection, tissue drainage aur active muscle safety increase karti hai.</p>
                     </div>
                 </div>
@@ -482,56 +484,236 @@
         </div>
     </section>
 
+    <!-- IMMERSIVE WEB CALL COMPONENT (App View Mode Dashboard) -->
+    <section id="consultation" class="py-10 bg-slate-50 border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-8 space-y-3">
+                <span class="inline-flex items-center px-4 py-1.5 rounded-full text-[10px] font-bold bg-teal-100 text-teal-800 shadow-sm uppercase tracking-wider">
+                    <span class="w-2 h-2 bg-teal-600 rounded-full mr-2 animate-ping"></span> Live WebRTC Video Clinic
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Virtual E-Consultation App</h2>
+                <p class="text-slate-600 text-xs sm:text-sm px-4">
+                    Direct live consult panel, desktop/mobile multi-responsive viewport me formatted hai. Device inputs toggle karein aur session start karein.
+                </p>
+            </div>
+
+            <!-- Native App Container Shell -->
+            <div class="bg-slate-900 border border-slate-800 rounded-[2rem] sm:rounded-[2.5rem] shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[580px] sm:min-h-[620px] relative">
+                
+                <!-- Lobby Control Sheet Panel (Left Side) -->
+                <div id="lobby-panel" class="lg:col-span-4 p-5 sm:p-8 border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col justify-between bg-slate-950 text-slate-200">
+                    <div class="space-y-6">
+                        <!-- Branding inside Lobby -->
+                        <div class="flex items-center space-x-3 pb-4 border-b border-slate-900">
+                            <div class="bg-teal-900/50 text-teal-400 p-2.5 rounded-xl border border-teal-800/60">
+                                <i class="fa-solid fa-circle-nodes text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-sm sm:text-base">WebRTC Video Lobby</h4>
+                                <p class="text-[10px] text-teal-400 font-semibold uppercase tracking-wider">Direct Clinical Connection</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 1: Request Camera Permission -->
+                        <div id="step-preview" class="space-y-3">
+                            <h5 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Step 1: Diagnostic Input check</h5>
+                            <button id="btn-request-devices" class="w-full inline-flex justify-center items-center px-4 py-3 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-xl text-xs sm:text-sm shadow-md shadow-teal-900/55 transition-all">
+                                <i class="fa-solid fa-video mr-2"></i> Enable Micro/Camera Input
+                            </button>
+                            <div id="stream-preview-container" class="hidden relative aspect-video bg-slate-900 rounded-xl overflow-hidden border border-slate-800">
+                                <video id="preview-video" class="w-full h-full object-cover transform -scale-x-100" autoplay muted playsinline></video>
+                                <span class="absolute top-2 left-2 bg-black/60 text-white text-[9px] px-2 py-0.5 rounded font-mono"><i class="fa-solid fa-eye mr-1"></i> Input Loop</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Connection Credentials -->
+                        <div id="step-credentials" class="hidden space-y-4 pt-2">
+                            <h5 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Step 2: Share Connection Key</h5>
+                            
+                            <!-- Display Generated Patient ID -->
+                            <div class="p-4.5 bg-slate-900/80 border border-slate-850 rounded-xl space-y-2">
+                                <p class="text-[10px] text-teal-400 font-bold uppercase tracking-wider">Your Clinical Call Key:</p>
+                                <div class="flex items-center space-x-1.5">
+                                    <input type="text" id="my-peer-id" readonly class="bg-black/60 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs font-mono font-bold text-emerald-400 flex-grow focus:outline-none" value="Generating ID...">
+                                    <button id="btn-copy-id" class="p-2 bg-slate-800 hover:bg-slate-700 text-teal-400 rounded-lg transition-colors" title="Copy Key">
+                                        <i class="fa-solid fa-copy text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- WhatsApp Integration -->
+                            <a id="btn-whatsapp-share" target="_blank" href="#" class="w-full inline-flex justify-center items-center px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow-md transition-all">
+                                <i class="fa-brands fa-whatsapp mr-2 text-base"></i> Share via Doctor's WhatsApp
+                            </a>
+
+                            <!-- Step 3: Initiate Call -->
+                            <div class="border-t border-slate-900 pt-4 space-y-2.5">
+                                <h5 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Step 3: Initiate Connection</h5>
+                                <div class="space-y-2">
+                                    <input type="text" id="target-peer-id" placeholder="Enter Call ID to Connect" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-teal-500 font-mono">
+                                    <button id="btn-start-call" class="w-full inline-flex justify-center items-center px-4 py-3 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-xl text-xs transition-all">
+                                        <i class="fa-solid fa-phone-flip mr-2"></i> Dial Call Session
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footnote inside Lobby -->
+                    <div id="lobby-status" class="pt-4 text-center text-[10px] text-slate-500 font-medium border-t border-slate-900 mt-4 lg:mt-0">
+                        <i class="fa-solid fa-shield-halved text-teal-500 mr-1"></i> Direct WebRTC peer-to-peer data tunnel.
+                    </div>
+                </div>
+
+                <!-- WebRTC Incoming Call Prompt Overlay Modal inside Widget -->
+                <div id="incoming-call-prompt" class="hidden absolute inset-0 bg-slate-950/95 z-40 flex items-center justify-center p-4 text-center text-white">
+                    <div class="max-w-md space-y-6">
+                        <div class="relative inline-block">
+                            <div class="w-20 h-20 bg-teal-500 text-white rounded-full flex items-center justify-center text-3xl animate-pulse shadow-2xl shadow-teal-500/50">
+                                <i class="fa-solid fa-video"></i>
+                            </div>
+                            <span class="absolute top-0 right-0 w-5 h-5 bg-emerald-500 rounded-full border-4 border-slate-950 animate-ping"></span>
+                        </div>
+                        <div class="space-y-2">
+                            <h4 class="text-xl sm:text-2xl font-extrabold tracking-tight">Incoming Video Consultation</h4>
+                            <p class="text-slate-400 text-xs">Dr. Alok Maurya or Patient is calling your device.</p>
+                            <p class="text-xs text-teal-400 font-mono font-bold" id="incoming-peer-id-lbl">ID: Connecting...</p>
+                        </div>
+                        <div class="flex space-x-3 max-w-xs mx-auto">
+                            <button id="btn-accept-call" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-3 px-5 rounded-xl text-xs shadow-lg transition-all">
+                                Accept Call
+                            </button>
+                            <button id="btn-reject-call" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-extrabold py-3 px-5 rounded-xl text-xs shadow-lg transition-all">
+                                Reject
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WebRTC Real Call Canvas Window Area (Right Side) -->
+                <div id="call-panel" class="lg:col-span-8 bg-slate-900 relative flex flex-col justify-between overflow-hidden min-h-[380px] sm:min-h-[420px]">
+                    
+                    <!-- Call Header State Info -->
+                    <div class="absolute top-0 inset-x-0 p-4 bg-gradient-to-b from-black/80 to-transparent z-20 flex justify-between items-center text-white">
+                        <div class="flex items-center space-x-2.5">
+                            <span class="inline-block w-2.5 h-2.5 rounded-full bg-slate-500" id="call-indicator-dot"></span>
+                            <span id="call-status-lbl" class="text-[10px] font-bold uppercase tracking-widest text-slate-300">Offline Lobby Stage</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button id="btn-toggle-chat" class="hidden bg-white/10 hover:bg-white/20 p-2 sm:p-2.5 rounded-xl text-xs font-bold transition-all items-center space-x-1.5 border border-white/5 relative">
+                                <i class="fa-solid fa-comments text-xs"></i> <span>Chat</span>
+                                <span id="chat-unread-badge" class="hidden absolute -top-1.5 -right-1.5 bg-rose-600 text-[9px] text-white w-4.5 h-4.5 rounded-full flex items-center justify-center font-extrabold">0</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Video Feeds Stream Workspace -->
+                    <div class="flex-grow relative flex items-center justify-center p-2 sm:p-4 bg-slate-950">
+                        <!-- Remote Video Feed (Fills Viewport Panel) -->
+                        <div class="w-full h-full absolute inset-0 bg-slate-900 flex items-center justify-center">
+                            <div id="remote-video-placeholder" class="text-center text-slate-500 space-y-3 z-10 transition-opacity p-4">
+                                <i class="fa-solid fa-hospital-user text-5xl text-slate-700"></i>
+                                <p class="text-xs font-semibold max-w-xs mx-auto">Waiting to initiate call feed session...</p>
+                            </div>
+                            <video id="remote-video" class="hidden w-full h-full object-contain" autoplay playsinline></video>
+                        </div>
+
+                        <!-- Floating Local Video Preview Panel (Picture-in-Picture) -->
+                        <div id="local-pip-container" class="hidden absolute bottom-4 right-4 w-24 sm:w-40 aspect-video bg-slate-800 rounded-xl overflow-hidden border border-white/15 shadow-2xl z-20 transition-all hover:scale-105 group">
+                            <video id="local-video" class="w-full h-full object-cover transform -scale-x-100" autoplay muted playsinline></video>
+                        </div>
+
+                        <!-- Slide-up Chat Sheet Panel (Mobile Drawer & Desktop Panel) -->
+                        <div id="call-chat-drawer" class="hidden absolute inset-y-0 right-0 w-full sm:w-80 bg-slate-950/95 backdrop-blur-md border-l border-slate-900 z-30 flex flex-col justify-between transition-all shadow-2xl">
+                            <div class="p-4 border-b border-white/5 flex justify-between items-center text-white">
+                                <h4 class="font-bold text-xs sm:text-sm"><i class="fa-solid fa-message text-teal-400 mr-2"></i> P2P Message Log</h4>
+                                <button id="btn-close-chat" class="text-white/60 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+                            </div>
+                            <!-- Chat log scrollarea -->
+                            <div id="chat-messages-container" class="flex-grow p-4 overflow-y-auto space-y-3.5 text-[11px] text-slate-300">
+                                <p class="text-slate-500 text-center italic py-2">No messages have been exchanged yet.</p>
+                            </div>
+                            <!-- Chat text trigger -->
+                            <form id="chat-form" class="p-3 border-t border-white/5 flex items-center space-x-2">
+                                <input type="text" id="chat-input" placeholder="Type instructions, advice..." class="flex-grow bg-white/5 border border-white/15 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-teal-500 transition-colors">
+                                <button type="submit" class="bg-teal-600 hover:bg-teal-700 text-white p-2 rounded-lg transition-all"><i class="fa-solid fa-paper-plane text-xs"></i></button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Call Navigation Control Bar Panel Overlay -->
+                    <div class="p-4 bg-gradient-to-t from-black/95 to-black/30 z-20 flex justify-center items-center gap-2.5 sm:gap-3">
+                        <button id="btn-toggle-mic" disabled class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 border border-white/5 text-white hover:bg-white/20 transition-all flex items-center justify-center text-sm" title="Toggle Microphone">
+                            <i class="fa-solid fa-microphone"></i>
+                        </button>
+                        <button id="btn-toggle-video" disabled class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 border border-white/5 text-white hover:bg-white/20 transition-all flex items-center justify-center text-sm" title="Toggle Camera View">
+                            <i class="fa-solid fa-video"></i>
+                        </button>
+                        <button id="btn-share-screen" disabled class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 border border-white/5 text-white hover:bg-white/20 transition-all hidden sm:flex items-center justify-center text-sm" title="Share Screen">
+                            <i class="fa-solid fa-desktop"></i>
+                        </button>
+                        <button id="btn-hangup" disabled class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-rose-600 text-white hover:bg-rose-700 transition-all flex items-center justify-center text-base shadow-lg shadow-rose-950" title="Hangup Call">
+                            <i class="fa-solid fa-phone-slash"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
     <!-- Frequently Asked Questions (FAQ) Section -->
-    <section id="faq" class="py-20 bg-white">
+    <section id="faq" class="py-16 bg-white">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12 space-y-4">
                 <span class="text-teal-600 font-extrabold text-xs uppercase tracking-wider block">Common Doubts Cleared</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Frequently Asked Questions</h2>
-                <p class="text-slate-600">Physiotherapy ko lekar hamare patients ke kuch aam sawal aur unke jawab:</p>
+                <p class="text-slate-600 text-xs sm:text-sm">Physiotherapy ko lekar hamare patients ke kuch aam sawal aur unke jawab:</p>
             </div>
 
             <div class="space-y-4">
                 <!-- FAQ 1 -->
                 <div class="border border-slate-100 rounded-2xl bg-slate-50 p-6">
-                    <button class="flex justify-between items-center w-full text-left font-bold text-slate-900 hover:text-teal-600 focus:outline-none" onclick="toggleFaq('faq-1')">
+                    <button class="flex justify-between items-center w-full text-left font-bold text-slate-900 hover:text-teal-600 focus:outline-none text-sm sm:text-base" onclick="toggleFaq('faq-1')">
                         <span>Q1. Kya Dr. Alok Maurya Home Visit treatment facilities bhi provide karte hain?</span>
                         <i id="faq-1-icon" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
                     </button>
-                    <div id="faq-1-content" class="hidden mt-4 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+                    <div id="faq-1-content" class="hidden mt-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
                         Haan, severe paralyis, post-operative patients, ya fir aged patients jo clinic par physically consult karne me asafal hain, unke liye home visit sessions ki arrangement pre-booking schedule ke hisab se ki jaati hai.
                     </div>
                 </div>
 
                 <!-- FAQ 2 -->
                 <div class="border border-slate-100 rounded-2xl bg-slate-50 p-6">
-                    <button class="flex justify-between items-center w-full text-left font-bold text-slate-900 hover:text-teal-600 focus:outline-none" onclick="toggleFaq('faq-2')">
+                    <button class="flex justify-between items-center w-full text-left font-bold text-slate-900 hover:text-teal-600 focus:outline-none text-sm sm:text-base" onclick="toggleFaq('faq-2')">
                         <span>Q2. Stroke ya Paralysis patient ko kitne time me recovery mil sakti hai?</span>
                         <i id="faq-2-icon" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
                     </button>
-                    <div id="faq-2-content" class="hidden mt-4 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+                    <div id="faq-2-content" class="hidden mt-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
                         Stroke aur paralysis ki recovery is baat par depend karti hai ki brain damage kitna tha aur treatment kitni jaldi shuru kiya gaya. Sahi rehabilitation ke sath first 3 to 6 months me bohot accelerated response dekhne ko milta hai.
                     </div>
                 </div>
 
                 <!-- FAQ 3 -->
                 <div class="border border-slate-100 rounded-2xl bg-slate-50 p-6">
-                    <button class="flex justify-between items-center w-full text-left font-bold text-slate-900 hover:text-teal-600 focus:outline-none" onclick="toggleFaq('faq-3')">
+                    <button class="flex justify-between items-center w-full text-left font-bold text-slate-900 hover:text-teal-600 focus:outline-none text-sm sm:text-base" onclick="toggleFaq('faq-3')">
                         <span>Q3. Kya Slip Disc me bina surgery ke relief mil sakta hai?</span>
                         <i id="faq-3-icon" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
                     </button>
-                    <div id="faq-3-content" class="hidden mt-4 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+                    <div id="faq-3-content" class="hidden mt-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
                         Bilkul. Over 90% slip disc patients conservative physical therapy, mechanical traction, core decompression exercises, and muscle balancing methods se bina kisi spinal surgery ke puri tarah thik ho jate hain.
                     </div>
                 </div>
 
                 <!-- FAQ 4 -->
                 <div class="border border-slate-100 rounded-2xl bg-slate-50 p-6">
-                    <button class="flex justify-between items-center w-full text-left font-bold text-slate-900 hover:text-teal-600 focus:outline-none" onclick="toggleFaq('faq-4')">
+                    <button class="flex justify-between items-center w-full text-left font-bold text-slate-900 hover:text-teal-600 focus:outline-none text-sm sm:text-base" onclick="toggleFaq('faq-4')">
                         <span>Q4. Treatment booking aur timing set karne ka kya process hai?</span>
                         <i id="faq-4-icon" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
                     </button>
-                    <div id="faq-4-content" class="hidden mt-4 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+                    <div id="faq-4-content" class="hidden mt-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
                         Aap hamare direct helpline +91 8887927482 par direct dial ya niche diye gaye WhatsApp integration se single click me contact kar sakte hain. Hum medical files review karne ke liye pre-appointment times define karte hain.
                     </div>
                 </div>
@@ -539,10 +721,10 @@
         </div>
     </section>
 
-    <!-- Appointment & Contact Form Section -->
-    <section id="contact" class="py-20 bg-slate-50 border-t border-slate-100">
+    <!-- Appointment Booking & Inquiry Section -->
+    <section id="contact" class="py-16 bg-slate-50 border-t border-slate-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-slate-950 rounded-[2.5rem] text-white p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-2xl">
+            <div class="bg-slate-950 rounded-[2.5rem] text-white p-6 sm:p-12 lg:p-16 relative overflow-hidden shadow-2xl">
                 <!-- Inner Decorative Blobs -->
                 <div class="absolute right-0 bottom-0 w-96 h-96 bg-teal-600 rounded-full blur-3xl opacity-10 -z-0"></div>
                 <div class="absolute left-0 top-0 w-72 h-72 bg-emerald-600 rounded-full blur-3xl opacity-10 -z-0"></div>
@@ -551,8 +733,8 @@
                     <!-- Left Side Details -->
                     <div class="lg:col-span-5 space-y-6">
                         <span class="text-teal-400 font-extrabold text-xs uppercase tracking-wider block">Get In Touch</span>
-                        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Schedule Your Clinical Evaluation</h2>
-                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Schedule Your Clinical Evaluation</h2>
+                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
                             Apne comfortable treatment slot ko choose karne ke liye aap niche call, WhatsApp ya query submit kar sakte hain. Hum as soon as possible aapse feedback follow karenge.
                         </p>
                         
@@ -560,46 +742,46 @@
                             <div class="flex items-center space-x-4">
                                 <div class="bg-white/5 text-teal-400 p-3 rounded-2xl border border-white/10"><i class="fa-solid fa-phone text-lg"></i></div>
                                 <div>
-                                    <p class="text-xs text-slate-400">Direct Helpline</p>
-                                    <a href="tel:8887927482" class="text-lg font-bold hover:underline hover:text-teal-400 transition-colors">+91 8887927482</a>
+                                    <p class="text-[10px] text-slate-400">Direct Helpline</p>
+                                    <a href="tel:8887927482" class="text-base sm:text-lg font-bold hover:underline hover:text-teal-400 transition-colors">+91 8887927482</a>
                                 </div>
                             </div>
                             <div class="flex items-center space-x-4">
-                                <div class="bg-white/5 text-teal-400 p-3.5 rounded-2xl border border-white/10"><i class="fa-brands fa-whatsapp text-2xl"></i></div>
+                                <div class="bg-white/5 text-teal-400 p-3.5 rounded-2xl border border-white/10"><i class="fa-brands fa-whatsapp text-xl"></i></div>
                                 <div>
-                                    <p class="text-xs text-slate-400">WhatsApp Consultation</p>
-                                    <a href="https://wa.me/918887927482?text=Hello%20Dr.%20Alok,%20I%20want%20to%20book%20an%20appointment" target="_blank" class="text-lg font-bold hover:underline hover:text-teal-400 transition-colors">Chat on WhatsApp</a>
+                                    <p class="text-[10px] text-slate-400">WhatsApp Consultation</p>
+                                    <a href="https://wa.me/918887927482?text=Hello%20Dr.%20Alok,%20I%20want%20to%20book%20an%20appointment" target="_blank" class="text-base sm:text-lg font-bold hover:underline hover:text-teal-400 transition-colors">Chat on WhatsApp</a>
                                 </div>
                             </div>
                             <div class="flex items-center space-x-4">
                                 <div class="bg-white/5 text-teal-400 p-3 rounded-2xl border border-white/10"><i class="fa-solid fa-map-location-dot text-lg"></i></div>
                                 <div>
-                                    <p class="text-xs text-slate-400">Treatment Location</p>
-                                    <p class="text-sm font-bold text-slate-200">Lucknow & Nearby Areas (Clinic / Home Visit)</p>
+                                    <p class="text-[10px] text-slate-400">Treatment Location</p>
+                                    <p class="text-xs sm:text-sm font-bold text-slate-200">Lucknow & Nearby Areas (Clinic / Home Visit)</p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Right Side Contact Form -->
-                    <div class="lg:col-span-7 bg-white/5 p-6 sm:p-10 rounded-3xl border border-white/10">
-                        <h3 class="text-xl font-bold mb-6 text-white">Clinical Inquiry Form</h3>
+                    <div class="lg:col-span-7 bg-white/5 p-5 sm:p-10 rounded-3xl border border-white/10">
+                        <h3 class="text-lg sm:text-xl font-bold mb-6 text-white">Clinical Inquiry Form</h3>
                         
-                        <form class="space-y-5" onsubmit="event.preventDefault(); alert('Inquiry details received. We will call you soon!');">
+                        <form class="space-y-4 sm:space-y-5" onsubmit="event.preventDefault(); alert('Inquiry details received. We will call you soon!');">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block text-xs text-slate-400 font-bold uppercase tracking-wider mb-2">Your Name</label>
-                                    <input type="text" required placeholder="Full Name" class="w-full bg-slate-900 border border-slate-800/80 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-teal-500 transition-colors">
+                                    <label class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-2">Your Name</label>
+                                    <input type="text" required placeholder="Full Name" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-teal-500 transition-colors">
                                 </div>
                                 <div>
-                                    <label class="block text-xs text-slate-400 font-bold uppercase tracking-wider mb-2">Phone Number</label>
-                                    <input type="tel" required placeholder="Phone/Mobile" class="w-full bg-slate-900 border border-slate-800/80 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-teal-500 transition-colors">
+                                    <label class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-2">Phone Number</label>
+                                    <input type="tel" required placeholder="Phone/Mobile" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-teal-500 transition-colors">
                                 </div>
                             </div>
                             
                             <div>
-                                <label class="block text-xs text-slate-400 font-bold uppercase tracking-wider mb-2">Select Condition / Service</label>
-                                <select class="w-full bg-slate-900 border border-slate-800/80 rounded-xl px-4 py-3 text-sm text-slate-400 focus:outline-none focus:border-teal-500 transition-colors">
+                                <label class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-2">Select Condition / Service</label>
+                                <select class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-400 focus:outline-none focus:border-teal-500 transition-colors">
                                     <option>Neuro Recovery (Stroke, Paralysis)</option>
                                     <option>Bell's Palsy (Facial Nerve)</option>
                                     <option>Cervical / Lumbar Spondylosis</option>
@@ -611,11 +793,11 @@
                             </div>
                             
                             <div>
-                                <label class="block text-xs text-slate-400 font-bold uppercase tracking-wider mb-2">Patient's Age & Brief Issue (Optional)</label>
-                                <textarea rows="3" placeholder="Briefly write about patient age, diagnostic scans, or major complaints..." class="w-full bg-slate-900 border border-slate-800/80 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-teal-500 transition-colors"></textarea>
+                                <label class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-2">Patient's Age & Brief Issue (Optional)</label>
+                                <textarea rows="3" placeholder="Briefly write about patient age, diagnostic scans, or major complaints..." class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-teal-500 transition-colors"></textarea>
                             </div>
                             
-                            <button type="submit" class="w-full bg-gradient-to-tr from-teal-600 to-emerald-500 text-white font-extrabold py-4 rounded-xl hover:from-teal-500 hover:to-emerald-400 transition-all shadow-lg shadow-teal-900/40">
+                            <button type="submit" class="w-full bg-gradient-to-tr from-teal-600 to-emerald-500 text-white font-extrabold py-3.5 sm:py-4 rounded-xl hover:from-teal-500 hover:to-emerald-400 transition-all shadow-lg text-xs sm:text-sm">
                                 Send Inquiry Details
                             </button>
                         </form>
@@ -625,81 +807,535 @@
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-slate-950 text-slate-400 py-16 border-t border-slate-900">
+    <!-- App Footer Screen Component -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-8">
+                
                 <div class="md:col-span-5 space-y-4">
                     <div class="flex items-center space-x-2">
                         <div class="bg-teal-600 text-white p-2.5 rounded-xl">
                             <i class="fa-solid fa-heart-pulse"></i>
                         </div>
-                        <span class="text-2xl font-bold text-white">Med<span class="text-teal-500">Grow</span></span>
+                        <span class="text-xl sm:text-2xl font-bold text-white">Med<span class="text-teal-500">Grow</span></span>
                     </div>
-                    <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+                    <p class="text-xs sm:text-sm text-slate-450 leading-relaxed max-w-sm">
                         High clinical standard evaluation, customized physiotherapy programming, and patient recovery empowerment by registered clinicians.
                     </p>
                 </div>
                 
                 <div class="md:col-span-4 space-y-4">
-                    <h4 class="text-sm font-bold uppercase tracking-wider text-white">Service Location</h4>
-                    <p class="text-sm text-slate-400">
+                    <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-white">Service Location</h4>
+                    <p class="text-xs sm:text-sm text-slate-400">
                         Aap hamare clinical therapy timing settings ko confirm karke directly center visit kar sakte hain ya pure comfort ke sath home visit sessions initiate kara sakte hain.
                     </p>
                 </div>
 
                 <div class="md:col-span-3 space-y-4 text-left md:text-right">
-                    <h4 class="text-sm font-bold uppercase tracking-wider text-white">Contact & Support</h4>
-                    <p class="text-sm text-slate-400">Mobile: +91 8887927482</p>
-                    <div class="flex md:justify-end space-x-3.5 pt-2">
-                        <a href="https://wa.me/918887927482" class="w-10 h-10 bg-slate-900 rounded-full flex items-center justify-center hover:bg-emerald-600 hover:text-white transition-colors text-lg"><i class="fa-brands fa-whatsapp"></i></a>
-                        <a href="tel:8887927482" class="w-10 h-10 bg-slate-900 rounded-full flex items-center justify-center hover:bg-teal-600 hover:text-white transition-colors text-lg"><i class="fa-solid fa-phone"></i></a>
+                    <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-white">Contact & Support</h4>
+                    <p class="text-xs sm:text-sm text-slate-400">Mobile: +91 8887927482</p>
+                    <div class="flex md:justify-end space-x-3 pt-2">
+                        <a href="https://wa.me/918887927482" class="w-10 h-10 bg-slate-900 rounded-full flex items-center justify-center hover:bg-emerald-600 hover:text-white transition-colors text-base"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="tel:8887927482" class="w-10 h-10 bg-slate-900 rounded-full flex items-center justify-center hover:bg-teal-600 hover:text-white transition-colors text-base"><i class="fa-solid fa-phone"></i></a>
                     </div>
                 </div>
+
             </div>
 
-            <div class="pt-8 border-t border-slate-900 text-center flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0 text-xs">
+            <div class="pt-8 border-t border-slate-900 text-center flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0 text-[10px] sm:text-xs">
                 <p>&copy; 2026 MedGrow Physiotherapy Clinic. Dr. Alok Maurya (PT). All Rights Reserved.</p>
                 <p>Designed with Care for Advanced Patient Rehabilitation</p>
             </div>
         </div>
     </footer>
 
-    <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/918887927482?text=Hello%20Dr.%20Alok,%20I%20want%20to%20book%20an%20appointment" target="_blank" class="fixed bottom-6 right-6 bg-emerald-500 text-white p-4 rounded-full shadow-2xl hover:bg-emerald-600 hover:scale-110 transition-all z-50 flex items-center justify-center">
+    <!-- STICKY BOTTOM APP NAVIGATION BAR (Mobile Viewport Trigger ONLY) -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200/85 z-50 py-2.5 px-4 flex justify-around items-center lg:hidden shadow-2xl">
+        <a href="#home" id="btn-nav-home" class="flex flex-col items-center space-y-1 text-slate-400 hover:text-teal-600 transition-all mobile-nav-active">
+            <i class="fa-solid fa-house text-lg"></i>
+            <span class="text-[9px] font-bold">Home</span>
+        </a>
+        <a href="#services" id="btn-nav-treat" class="flex flex-col items-center space-y-1 text-slate-400 hover:text-teal-600 transition-all">
+            <i class="fa-solid fa-briefcase-medical text-lg"></i>
+            <span class="text-[9px] font-bold">Treatments</span>
+        </a>
+        <a href="#consultation" id="btn-nav-call" class="flex flex-col items-center space-y-1 text-slate-400 hover:text-teal-600 transition-all relative">
+            <div class="absolute -top-1 w-2.5 h-2.5 bg-rose-600 rounded-full border-2 border-white animate-ping"></div>
+            <i class="fa-solid fa-video text-lg"></i>
+            <span class="text-[9px] font-bold">E-Consult</span>
+        </a>
+        <a href="#about" id="btn-nav-about" class="flex flex-col items-center space-y-1 text-slate-400 hover:text-teal-600 transition-all">
+            <i class="fa-solid fa-user-doctor text-lg"></i>
+            <span class="text-[9px] font-bold">Profile</span>
+        </a>
+        <a href="#contact" id="btn-nav-book" class="flex flex-col items-center space-y-1 text-slate-400 hover:text-teal-600 transition-all">
+            <i class="fa-solid fa-calendar-check text-lg"></i>
+            <span class="text-[9px] font-bold">Inquire</span>
+        </a>
+    </nav>
+
+    <!-- Floating WhatsApp Action Hook -->
+    <a href="https://wa.me/918887927482?text=Hello%20Dr.%20Alok,%20I%20want%20to%20book%20an%20appointment" target="_blank" class="hidden sm:flex fixed bottom-6 right-6 bg-emerald-500 text-white p-4 rounded-full shadow-2xl hover:bg-emerald-600 hover:scale-110 transition-all z-50 items-center justify-center">
         <i class="fa-brands fa-whatsapp text-3xl"></i>
     </a>
 
-    <!-- Basic JS scripts for Navigation and Interactivity -->
+    <!-- Bottom Navigation App Shell Logic (Mobile Tab Switch Highlight) -->
     <script>
-        // Mobile Menu Toggle logic
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
+        const bottomNavButtons = [
+            { id: 'btn-nav-home', hash: '#home' },
+            { id: 'btn-nav-treat', hash: '#services' },
+            { id: 'btn-nav-call', hash: '#consultation' },
+            { id: 'btn-nav-about', hash: '#about' },
+            { id: 'btn-nav-book', hash: '#contact' }
+        ];
 
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+        function handleActiveNavHighlight() {
+            const currentURLHash = window.location.hash || '#home';
+            bottomNavButtons.forEach(btnObj => {
+                const domNode = document.getElementById(btnObj.id);
+                if (domNode) {
+                    if (currentURLHash === btnObj.hash) {
+                        domNode.classList.add('mobile-nav-active');
+                    } else {
+                        domNode.classList.remove('mobile-nav-active');
+                    }
+                }
+            });
+        }
+
+        // Listeners for click navigation swaps
+        window.addEventListener('hashchange', handleActiveNavHighlight);
+        window.addEventListener('load', handleActiveNavHighlight);
+    </script>
+
+    <!-- WebRTC Video Consultation Core Processing Script Engine -->
+    <script>
+        // DOM Elements
+        const btnRequestDevices = document.getElementById('btn-request-devices');
+        const previewVideo = document.getElementById('preview-video');
+        const streamPreviewContainer = document.getElementById('stream-preview-container');
+        const stepCredentials = document.getElementById('step-credentials');
+        const myPeerIdInput = document.getElementById('my-peer-id');
+        const btnCopyId = document.getElementById('btn-copy-id');
+        const btnWhatsappShare = document.getElementById('btn-whatsapp-share');
+        const targetPeerIdInput = document.getElementById('target-peer-id');
+        const btnStartCall = document.getElementById('btn-start-call');
+        const localVideo = document.getElementById('local-video');
+        const remoteVideo = document.getElementById('remote-video');
+        const remotePlaceholder = document.getElementById('remote-video-placeholder');
+        const localPipContainer = document.getElementById('local-pip-container');
+        const callStatusLbl = document.getElementById('call-status-lbl');
+        const callIndicatorDot = document.getElementById('call-indicator-dot');
+        const incomingCallPrompt = document.getElementById('incoming-call-prompt');
+        const incomingPeerIdLbl = document.getElementById('incoming-peer-id-lbl');
+        const btnAcceptCall = document.getElementById('btn-accept-call');
+        const btnRejectCall = document.getElementById('btn-reject-call');
+        
+        // Dynamic control trays
+        const btnToggleMic = document.getElementById('btn-toggle-mic');
+        const btnToggleVideo = document.getElementById('btn-toggle-video');
+        const btnShareScreen = document.getElementById('btn-share-screen');
+        const btnHangup = document.getElementById('btn-hangup');
+
+        // Text Message Channel Elements
+        const btnToggleChat = document.getElementById('btn-toggle-chat');
+        const btnCloseChat = document.getElementById('btn-close-chat');
+        const callChatDrawer = document.getElementById('call-chat-drawer');
+        const chatMessagesContainer = document.getElementById('chat-messages-container');
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        const chatUnreadBadge = document.getElementById('chat-unread-badge');
+
+        // WebRTC System Variables
+        let localStream = null;
+        let peerInstance = null;
+        let activeCall = null;
+        let p2pChatConnection = null;
+        let isMicEnabled = true;
+        let isVideoEnabled = true;
+        let isScreenSharing = false;
+        let incomingOfferInstance = null;
+        let unreadCount = 0;
+        let internalAudioCtx = null;
+        let synthRingtoneInterval = null;
+
+        // Custom Web Audio API Synthesizer (Zero-file dependency ringtone)
+        function startSynthesizedRingtone() {
+            try {
+                if (!internalAudioCtx) {
+                    internalAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (internalAudioCtx.state === 'suspended') {
+                    internalAudioCtx.resume();
+                }
+                synthRingtoneInterval = setInterval(() => {
+                    let osc1 = internalAudioCtx.createOscillator();
+                    let osc2 = internalAudioCtx.createOscillator();
+                    let synthGain = internalAudioCtx.createGain();
+                    
+                    osc1.type = 'sine';
+                    osc1.frequency.setValueAtTime(440, internalAudioCtx.currentTime); // Standard key
+                    osc2.type = 'sine';
+                    osc2.frequency.setValueAtTime(480, internalAudioCtx.currentTime); // Dual tone harmonic
+                    
+                    synthGain.gain.setValueAtTime(0.12, internalAudioCtx.currentTime);
+                    synthGain.gain.exponentialRampToValueAtTime(0.01, internalAudioCtx.currentTime + 1.6);
+                    
+                    osc1.connect(synthGain);
+                    osc2.connect(synthGain);
+                    synthGain.connect(internalAudioCtx.destination);
+                    
+                    osc1.start();
+                    osc2.start();
+                    osc1.stop(internalAudioCtx.currentTime + 1.6);
+                    osc2.stop(internalAudioCtx.currentTime + 1.6);
+                }, 2000);
+            } catch (err) {
+                console.warn('Audio Context deferred until dynamic interaction: ', err);
+            }
+        }
+
+        function stopSynthesizedRingtone() {
+            if (synthRingtoneInterval) {
+                clearInterval(synthRingtoneInterval);
+                synthRingtoneInterval = null;
+            }
+        }
+
+        // Request Local Media Devices (Camera Preview)
+        btnRequestDevices.addEventListener('click', async () => {
+            try {
+                const constraintOptions = {
+                    video: { width: 640, height: 480, facingMode: "user" },
+                    audio: true
+                };
+                localStream = await navigator.mediaDevices.getUserMedia(constraintOptions);
+                
+                // Set Stream Targets
+                previewVideo.srcObject = localStream;
+                localVideo.srcObject = localStream;
+                
+                // UI transition states
+                streamPreviewContainer.classList.remove('hidden');
+                btnRequestDevices.classList.add('hidden');
+                stepCredentials.classList.remove('hidden');
+                
+                // Activate controller buttons
+                btnToggleMic.disabled = false;
+                btnToggleVideo.disabled = false;
+                btnShareScreen.disabled = false;
+
+                // Call up PeerJS node
+                initiatePeerNode();
+            } catch (err) {
+                alert('Audio & Video permission error: ' + err.message + '. Please allow dynamic permissions to start a virtual consult.');
+                console.error(err);
+            }
         });
 
-        // Close mobile menu on clicking any link
-        const navLinks = mobileMenu.querySelectorAll('a');
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
+        // Initialize PeerJS Node
+        function initiatePeerNode() {
+            const clinicalRandomId = "MED-" + Math.floor(100000 + Math.random() * 900000);
+            
+            peerInstance = new Peer(clinicalRandomId, {
+                debug: 1
+            });
+
+            peerInstance.on('open', (id) => {
+                myPeerIdInput.value = id;
+                
+                // Setup prefilled WhatsApp Link targeting Dr. Alok Maurya
+                const targetWhatsAppUrl = `https://wa.me/918887927482?text=Hello%20Dr.%20Alok,%20I%20want%20to%20start%20my%20online%20consultation.%20My%20Call%20ID%20is%3A%20${id}`;
+                btnWhatsappShare.href = targetWhatsAppUrl;
+                
+                // Update diagnostic tags
+                callStatusLbl.innerText = "Lobby Stage: Connected & Ready";
+                callIndicatorDot.classList.remove('bg-slate-400');
+                callIndicatorDot.classList.add('bg-emerald-500');
+            });
+
+            peerInstance.on('error', (err) => {
+                console.error('PeerJS Connection Error: ', err);
+                alert('Signaling network error occurred: ' + err.type + '. Reconnecting...');
+            });
+
+            // Listen for Incoming Video Connections
+            peerInstance.on('call', (incomingCall) => {
+                incomingOfferInstance = incomingCall;
+                incomingPeerIdLbl.innerText = "Call ID: " + incomingCall.peer;
+                incomingCallPrompt.classList.remove('hidden');
+                startSynthesizedRingtone();
+            });
+
+            // Listen for Incoming Direct Data messaging
+            peerInstance.on('connection', (dataConnection) => {
+                setupChatInstance(dataConnection);
+            });
+        }
+
+        // Accept Incoming call offer
+        btnAcceptCall.addEventListener('click', () => {
+            if (incomingOfferInstance) {
+                stopSynthesizedRingtone();
+                incomingCallPrompt.classList.add('hidden');
+                
+                incomingOfferInstance.answer(localStream);
+                handleEstablishedCall(incomingOfferInstance);
+            }
+        });
+
+        // Reject incoming call offer
+        btnRejectCall.addEventListener('click', () => {
+            if (incomingOfferInstance) {
+                stopSynthesizedRingtone();
+                incomingCallPrompt.classList.add('hidden');
+                incomingOfferInstance.close();
+                incomingOfferInstance = null;
+            }
+        });
+
+        // Dial Outbound Peer
+        btnStartCall.addEventListener('click', () => {
+            const requestedPeerId = targetPeerIdInput.value.trim();
+            if (!requestedPeerId) {
+                alert('Please enter a valid Doctor or Patient Call ID to connect.');
+                return;
+            }
+
+            if (peerInstance) {
+                callStatusLbl.innerText = "Dialing connection...";
+                
+                // Set data connection channel for text chat
+                const textChannel = peerInstance.connect(requestedPeerId);
+                setupChatInstance(textChannel);
+
+                // Start physical WebRTC video call routing
+                const videoCall = peerInstance.call(requestedPeerId, localStream);
+                handleEstablishedCall(videoCall);
+            }
+        });
+
+        // Handle Active Connected Video State
+        function handleEstablishedCall(callSession) {
+            activeCall = callSession;
+            
+            callStatusLbl.innerText = "Connecting secure channel...";
+            btnHangup.disabled = false;
+            btnToggleChat.classList.remove('hidden');
+            btnToggleChat.classList.add('inline-flex');
+
+            callSession.on('stream', (remoteMediaStream) => {
+                remoteVideo.srcObject = remoteMediaStream;
+                
+                // Swap placeholders for real incoming media stream
+                remoteVideo.classList.remove('hidden');
+                remotePlaceholder.classList.add('opacity-0', 'pointer-events-none', 'hidden');
+                localPipContainer.classList.remove('hidden');
+                
+                callStatusLbl.innerText = "Session Active";
+                callIndicatorDot.classList.remove('bg-emerald-500');
+                callIndicatorDot.classList.add('bg-rose-500', 'animate-ping');
+            });
+
+            callSession.on('close', () => {
+                disconnectAndCleanUp();
+            });
+
+            callSession.on('error', (err) => {
+                console.error(err);
+                alert('Consultation call error: ' + err.message);
+                disconnectAndCleanUp();
+            });
+        }
+
+        // Setup Chat Connection listeners
+        function setupChatInstance(conn) {
+            p2pChatConnection = conn;
+            
+            p2pChatConnection.on('open', () => {
+                console.log('Messaging channel successfully bridged.');
+            });
+
+            p2pChatConnection.on('data', (dataPayload) => {
+                appendChatMessage('remote', dataPayload);
+                
+                // Increment message badge indicator if drawer is closed
+                if (callChatDrawer.classList.contains('hidden')) {
+                    unreadCount++;
+                    chatUnreadBadge.innerText = unreadCount;
+                    chatUnreadBadge.classList.remove('hidden');
+                }
+            });
+        }
+
+        // Terminate call cleanly
+        btnHangup.addEventListener('click', () => {
+            if (activeCall) {
+                activeCall.close();
+            }
+            disconnectAndCleanUp();
+        });
+
+        function disconnectAndCleanUp() {
+            stopSynthesizedRingtone();
+
+            remoteVideo.srcObject = null;
+            remoteVideo.classList.add('hidden');
+            remotePlaceholder.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+            localPipContainer.classList.add('hidden');
+            callChatDrawer.classList.add('hidden');
+            btnToggleChat.classList.add('hidden');
+            btnToggleChat.classList.remove('inline-flex');
+
+            callStatusLbl.innerText = "Lobby Stage: Connected & Ready";
+            callIndicatorDot.classList.remove('bg-rose-500', 'animate-ping');
+            callIndicatorDot.classList.add('bg-emerald-500');
+            btnHangup.disabled = true;
+
+            activeCall = null;
+            p2pChatConnection = null;
+            unreadCount = 0;
+            chatUnreadBadge.classList.add('hidden');
+        }
+
+        // Toggle Audio state
+        btnToggleMic.addEventListener('click', () => {
+            isMicEnabled = !isMicEnabled;
+            localStream.getAudioTracks().forEach(track => track.enabled = isMicEnabled);
+            
+            if (isMicEnabled) {
+                btnToggleMic.classList.remove('bg-rose-600', 'text-white');
+                btnToggleMic.classList.add('bg-white/10', 'text-white');
+                btnToggleMic.innerHTML = `<i class="fa-solid fa-microphone"></i>`;
+            } else {
+                btnToggleMic.classList.add('bg-rose-600', 'text-white');
+                btnToggleMic.classList.remove('bg-white/10', 'text-white');
+                btnToggleMic.innerHTML = `<i class="fa-solid fa-microphone-slash"></i>`;
+            }
+        });
+
+        // Toggle Video state
+        btnToggleVideo.addEventListener('click', () => {
+            isVideoEnabled = !isVideoEnabled;
+            localStream.getVideoTracks().forEach(track => track.enabled = isVideoEnabled);
+            
+            if (isVideoEnabled) {
+                btnToggleVideo.classList.remove('bg-rose-600', 'text-white');
+                btnToggleVideo.classList.add('bg-white/10', 'text-white');
+                btnToggleVideo.innerHTML = `<i class="fa-solid fa-video"></i>`;
+                localVideo.classList.remove('hidden');
+            } else {
+                btnToggleVideo.classList.add('bg-rose-600', 'text-white');
+                btnToggleVideo.classList.remove('bg-white/10', 'text-white');
+                btnToggleVideo.innerHTML = `<i class="fa-solid fa-video-slash"></i>`;
+                localVideo.classList.add('hidden');
+            }
+        });
+
+        // Share Computer Screen API Integration
+        btnShareScreen.addEventListener('click', async () => {
+            if (!isScreenSharing) {
+                try {
+                    const screenCaptureStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+                    const screenTrack = screenCaptureStream.getVideoTracks()[0];
+                    
+                    if (activeCall) {
+                        const videoSender = activeCall.peerConnection.getSenders().find(s => s.track.kind === 'video');
+                        if (videoSender) {
+                            videoSender.replaceTrack(screenTrack);
+                        }
+                    }
+
+                    btnShareScreen.classList.add('bg-teal-600', 'text-white');
+                    btnShareScreen.classList.remove('bg-white/10');
+                    isScreenSharing = true;
+
+                    screenTrack.onended = () => {
+                        restorePrimaryCamTrack();
+                    };
+                } catch (err) {
+                    console.error('Screen sharing error: ' + err.message);
+                }
+            } else {
+                restorePrimaryCamTrack();
+            }
+        });
+
+        function restorePrimaryCamTrack() {
+            const originalCamVideoTrack = localStream.getVideoTracks()[0];
+            if (activeCall) {
+                const videoSender = activeCall.peerConnection.getSenders().find(s => s.track.kind === 'video');
+                if (videoSender) {
+                    videoSender.replaceTrack(originalCamVideoTrack);
+                }
+            }
+            btnShareScreen.classList.remove('bg-teal-600', 'text-white');
+            btnShareScreen.classList.add('bg-white/10');
+            isScreenSharing = false;
+        }
+
+        // Copy Peer ID to Clipboard
+        btnCopyId.addEventListener('click', () => {
+            const content = myPeerIdInput.value;
+            navigator.clipboard.writeText(content).then(() => {
+                alert('Clinical Call ID Copied successfully: ' + content);
+            }).catch(err => {
+                console.error('Clipboard copy error: ', err);
             });
         });
 
-        // FAQ Toggle logic
-        function toggleFaq(id) {
-            const faqContent = document.getElementById(`${id}-content`);
-            const faqIcon = document.getElementById(`${id}-icon`);
-            
-            if (faqContent.classList.contains('hidden')) {
-                faqContent.classList.remove('hidden');
-                faqIcon.classList.add('rotate-180');
-            } else {
-                faqContent.classList.add('hidden');
-                faqIcon.classList.remove('rotate-180');
+        // Chat Drawer Toggle Views
+        btnToggleChat.addEventListener('click', () => {
+            callChatDrawer.classList.toggle('hidden');
+            if (!callChatDrawer.classList.contains('hidden')) {
+                unreadCount = 0;
+                chatUnreadBadge.classList.add('hidden');
             }
+        });
+
+        btnCloseChat.addEventListener('click', () => {
+            callChatDrawer.classList.add('hidden');
+        });
+
+        // Handle text send submits
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const rawMessage = chatInput.value.trim();
+            if (!rawMessage) return;
+
+            if (p2pChatConnection && p2pChatConnection.open) {
+                p2pChatConnection.send(rawMessage);
+                appendChatMessage('me', rawMessage);
+                chatInput.value = '';
+            } else {
+                alert('Connection terminated or unreachable.');
+            }
+        });
+
+        // Append text nodes to dynamic UI message log
+        function appendChatMessage(sender, text) {
+            const bubbleWrap = document.createElement('div');
+            bubbleWrap.className = "flex flex-col space-y-1 w-full max-w-[85%] " + (sender === 'me' ? 'ml-auto items-end' : 'mr-auto items-start');
+
+            const label = document.createElement('span');
+            label.className = "text-[9px] text-slate-500 font-bold uppercase tracking-widest";
+            label.innerText = sender === 'me' ? 'You' : 'Participant';
+
+            const payloadBox = document.createElement('div');
+            payloadBox.className = "p-3 rounded-2xl leading-relaxed text-xs break-words " + 
+                (sender === 'me' ? 'bg-teal-600 text-white rounded-tr-none' : 'bg-white/10 text-white rounded-tl-none');
+            payloadBox.innerText = text;
+
+            bubbleWrap.appendChild(label);
+            bubbleWrap.appendChild(payloadBox);
+
+            const noticePlaceholder = chatMessagesContainer.querySelector('p.italic');
+            if (noticePlaceholder) {
+                noticePlaceholder.remove();
+            }
+
+            chatMessagesContainer.appendChild(bubbleWrap);
+            chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
         }
     </script>
 </body>
